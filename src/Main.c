@@ -1,4 +1,4 @@
-#include "/home/codeleaded/System/Static/Library/WindowEngine1.0.h"
+#include "/home/codeleaded/System/Static/Library/WindowEngine.h"
 #include "/home/codeleaded/System/Static/Library/TransformedView.h"
 #include "/home/codeleaded/System/Static/Library/PerlinNoise.h"
 
@@ -12,7 +12,7 @@ TransformedView tv;
 unsigned int State_Get(unsigned int a,unsigned int b,unsigned int c,unsigned int d){
     return a | (b << 1U) | (c << 2U) | (d << 3U);
 }
-void DrawEdge(Vec2 p0,Vec2 p1,Pixel p){
+void MarchingSquare_RenderEdge(Vec2 p0,Vec2 p1,Pixel p){
     const Vec2 s0 = TransformedView_WorldScreenPos(&tv,p0);
     const Vec2 s1 = TransformedView_WorldScreenPos(&tv,p1);
     Line_RenderX(WINDOW_STD_ARGS,s0,s1,p,1.0f);
@@ -20,48 +20,48 @@ void DrawEdge(Vec2 p0,Vec2 p1,Pixel p){
 void MarchingSquare_Render(unsigned int bin,Vec2 a,Vec2 b,Vec2 c,Vec2 d,Pixel p){
     switch(bin){
         case 1:
-            DrawEdge(d,a,p);
+            MarchingSquare_RenderEdge(d,a,p);
             break;
         case 2:
-            DrawEdge(d,c,p);
+            MarchingSquare_RenderEdge(d,c,p);
             break;
         case 3:
-            DrawEdge(a,c,p);
+            MarchingSquare_RenderEdge(a,c,p);
             break;
         case 4:
-            DrawEdge(a,b,p);
+            MarchingSquare_RenderEdge(a,b,p);
             break;
         case 5:
-            DrawEdge(d,b,p);
+            MarchingSquare_RenderEdge(d,b,p);
             break;
         case 6:
-            DrawEdge(a,d,p);
-            DrawEdge(b,c,p);
+            MarchingSquare_RenderEdge(a,d,p);
+            MarchingSquare_RenderEdge(b,c,p);
             break;
         case 7:
-            DrawEdge(b,c,p);
+            MarchingSquare_RenderEdge(b,c,p);
             break;
         case 8:
-            DrawEdge(b,c,p);
+            MarchingSquare_RenderEdge(b,c,p);
             break;
         case 9:
-            DrawEdge(a,c,p);
-            DrawEdge(b,d,p);
+            MarchingSquare_RenderEdge(a,c,p);
+            MarchingSquare_RenderEdge(b,d,p);
             break;
         case 10:
-            DrawEdge(d,b,p);
+            MarchingSquare_RenderEdge(d,b,p);
             break;
         case 11:
-            DrawEdge(a,b,p);
+            MarchingSquare_RenderEdge(a,b,p);
             break;
         case 12:
-            DrawEdge(a,c,p);
+            MarchingSquare_RenderEdge(a,c,p);
             break;
         case 13:
-            DrawEdge(d,c,p);
+            MarchingSquare_RenderEdge(d,c,p);
             break;
         case 14:
-            DrawEdge(d,a,p);
+            MarchingSquare_RenderEdge(d,a,p);
             break;
         default:
             break;
@@ -149,7 +149,7 @@ void Update(AlxWindow* w){
 	const Vec2 bg_r_d = TransformedView_WorldScreenLength(&tv,(Vec2){ GRID_X,GRID_Y });
     RenderRectWire(bg_r_p.x,bg_r_p.y,bg_r_d.x,bg_r_d.y,WHITE,1.0f);
 
-    CStr_RenderAlxFontf(WINDOW_STD_ARGS,GetAlxFont(),0.0f,0.0f,RED,"Speed: %f",Speed);
+    CStr_RenderAlxFontf(WINDOW_STD_ARGS,GetAlxFont(),0.0f,0.0f,RED,(unsigned char*)"Speed: %f",Speed);
 }
 
 void Delete(AlxWindow* w){
