@@ -1,72 +1,15 @@
 #include "/home/codeleaded/System/Static/Library/WindowEngine.h"
 #include "/home/codeleaded/System/Static/Library/TransformedView.h"
+#include "/home/codeleaded/System/Static/Library/MarchingSquares.h"
 #include "/home/codeleaded/System/Static/Library/PerlinNoise.h"
 
 #define GRID_X  1000
 #define GRID_Y  1000
+
 float time_passed;
 float Speed;
 float* grid;
 TransformedView tv;
-
-unsigned int State_Get(unsigned int a,unsigned int b,unsigned int c,unsigned int d){
-    return a | (b << 1U) | (c << 2U) | (d << 3U);
-}
-void MarchingSquare_RenderEdge(Vec2 p0,Vec2 p1,Pixel p){
-    const Vec2 s0 = TransformedView_WorldScreenPos(&tv,p0);
-    const Vec2 s1 = TransformedView_WorldScreenPos(&tv,p1);
-    Line_RenderX(WINDOW_STD_ARGS,s0,s1,p,1.0f);
-}
-void MarchingSquare_Render(unsigned int bin,Vec2 a,Vec2 b,Vec2 c,Vec2 d,Pixel p){
-    switch(bin){
-        case 1:
-            MarchingSquare_RenderEdge(d,a,p);
-            break;
-        case 2:
-            MarchingSquare_RenderEdge(d,c,p);
-            break;
-        case 3:
-            MarchingSquare_RenderEdge(a,c,p);
-            break;
-        case 4:
-            MarchingSquare_RenderEdge(a,b,p);
-            break;
-        case 5:
-            MarchingSquare_RenderEdge(d,b,p);
-            break;
-        case 6:
-            MarchingSquare_RenderEdge(a,d,p);
-            MarchingSquare_RenderEdge(b,c,p);
-            break;
-        case 7:
-            MarchingSquare_RenderEdge(b,c,p);
-            break;
-        case 8:
-            MarchingSquare_RenderEdge(b,c,p);
-            break;
-        case 9:
-            MarchingSquare_RenderEdge(a,c,p);
-            MarchingSquare_RenderEdge(b,d,p);
-            break;
-        case 10:
-            MarchingSquare_RenderEdge(d,b,p);
-            break;
-        case 11:
-            MarchingSquare_RenderEdge(a,b,p);
-            break;
-        case 12:
-            MarchingSquare_RenderEdge(a,c,p);
-            break;
-        case 13:
-            MarchingSquare_RenderEdge(d,c,p);
-            break;
-        case 14:
-            MarchingSquare_RenderEdge(d,a,p);
-            break;
-        default:
-            break;
-    }
-}
 
 void Setup(AlxWindow* w){
 	tv = TransformedView_Make(
@@ -141,7 +84,7 @@ void Update(AlxWindow* w){
                 (unsigned int)roundf(grid[ind11])
             );
 
-            MarchingSquare_Render(out,a,b,c,d,RED);
+            MarchingSquare_Render(WINDOW_STD_ARGS,&tv,out,a,b,c,d,RED);
 		}
 	}
 
