@@ -84,7 +84,7 @@ void Update(AlxWindow* w){
                 (unsigned int)roundf(grid[ind11])
             );
 
-            MarchingSquare_Render(WINDOW_STD_ARGS,&tv,out,a,b,c,d,RED);
+            MarchingSquares_Render(WINDOW_STD_ARGS,&tv,out,a,b,c,d,RED);
 		}
 	}
 
